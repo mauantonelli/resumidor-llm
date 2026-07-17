@@ -34,10 +34,16 @@ ARTICLEMETA = "http://articlemeta.scielo.org/api/v1"
 JORNAIS_PT = {
     "0034-8910": "Revista de Saude Publica",
     "0102-311X": "Cadernos de Saude Publica",
-    "0100-4042": "Quimica Nova",
     "0101-7330": "Educacao & Sociedade",
     "1414-3283": "Interface - Comunicacao, Saude, Educacao",
     "0103-4014": "Estudos Avancados",
+    "1413-8123": "Ciencia & Saude Coletiva",
+    "0034-7167": "Revista Brasileira de Enfermagem",
+    "1517-9702": "Educacao e Pesquisa",
+    "0102-4698": "Educacao em Revista",
+    "1806-9584": "Revista Estudos Feministas",
+    "0101-3300": "Novos Estudos CEBRAP",
+    "0100-1965": "Educacao & Realidade",
 }
 
 
