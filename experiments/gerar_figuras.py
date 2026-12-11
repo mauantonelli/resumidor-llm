@@ -134,7 +134,7 @@ def gerar_tabela_markdown(dados, modelos, tem_semantica):
         d = dados[m]
         rs = d["rouge_scores"]
         linha = (
-            f"| {ROTULOS_MODELO.get(m, m)} "
+            f"| {' '.join(ROTULOS_MODELO.get(m, m).split())} "
             f"| {rs['rouge1']['fmeasure']:.4f} "
             f"| {rs['rouge2']['fmeasure']:.4f} "
             f"| {rs['rougeL']['fmeasure']:.4f} |"
