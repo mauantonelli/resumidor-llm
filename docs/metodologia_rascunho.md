@@ -16,7 +16,7 @@ resumo de referência, sobre temas de computação/IA, com ~150–200 palavras c
 > **Limitação:** textos e referências foram redigidos pelo próprio autor. Serve
 > para validar o pipeline, **não** para generalizar.
 
-### 1.2. Corpus científico real — SciELO (principal)
+### 1.2. Corpus científico real — SciELO, 30 artigos
 
 30 artigos científicos **reais** em PT-BR, coletados do SciELO Brasil por
 `data/coletar_scielo.py`:
@@ -39,6 +39,13 @@ resumo de referência, sobre temas de computação/IA, com ~150–200 palavras c
 
 > **Ruído residual conhecido:** o início do corpo pode conter o cabeçalho
 > bilíngue (título em inglês, autores, afiliação) de alguns artigos.
+
+### 1.3. Corpus científico ampliado — SciELO, 60 artigos
+
+Mesmo coletor e mesmo controle de vazamento, ampliado para **12 periódicos com
+5 artigos cada** (saúde, educação e humanidades). Corpo com mediana de
+~5.888 palavras e abstract com mediana de ~138 palavras. Saída em
+`data/processed/corpus_scielo60.json`.
 
 ## 2. Pré-processamento
 
@@ -126,7 +133,7 @@ número da tabela é 100% reproduzível.
 
 ## 6. Resultados (execução real — seed 42, CPU)
 
-### 6.1. Corpus científico real — SciELO, 30 artigos (resultado principal)
+### 6.1. Corpus científico real — SciELO, 30 artigos (primeira rodada)
 
 | Modelo | ROUGE-1 F | ROUGE-2 F | ROUGE-L F | Sim. semântica | Tempo (s) |
 |---|---|---|---|---|---|
@@ -193,7 +200,45 @@ Figuras em `experiments/results/`.
 (Melhor valor de cada coluna em negrito; tempo = carregamento + geração sobre
 todo o corpus, em CPU. Figuras geradas por `experiments/gerar_figuras.py`.)
 
+### 6.3. Corpus científico ampliado — SciELO, 60 artigos (resultado principal atualizado)
+
+| Modelo | ROUGE-1 F | ROUGE-2 F | ROUGE-L F | Sim. semântica | Tempo (s) |
+|---|---|---|---|---|---|
+| GPT-2 | 0.0352 | 0.0000 | 0.0263 | 0.4104 | 219.2 |
+| DistilGPT-2 | 0.0379 | 0.0001 | 0.0280 | 0.4160 | 117.7 |
+| BERTimbau | 0.1784 | 0.0401 | 0.1071 | 0.7397 | 326.6 |
+| PTT5-summ | 0.1921 | 0.0373 | 0.1212 | 0.7770 | 336.6 |
+| PTT5-summ-chunk | **0.2428** | **0.0468** | **0.1464** | **0.8356** | 1498.2 |
+
+Diferenças pareadas, IC 95% por bootstrap (10.000 reamostragens):
+
+| Comparação | Métrica | Diferença | IC 95% | Inclui zero? |
+|---|---|---|---|---|
+| PTT5-summ-chunk − PTT5-summ | ROUGE-1 | +0.0506 | [+0.0250, +0.0770] | não |
+| PTT5-summ-chunk − PTT5-summ | ROUGE-2 | +0.0095 | [−0.0015, +0.0204] | sim |
+| PTT5-summ-chunk − PTT5-summ | ROUGE-L | +0.0252 | [+0.0102, +0.0400] | não |
+| PTT5-summ-chunk − PTT5-summ | Semântica | +0.0586 | [+0.0299, +0.0885] | não |
+| PTT5-summ-chunk − BERTimbau | ROUGE-1 | +0.0644 | [+0.0292, +0.0992] | não |
+| PTT5-summ-chunk − BERTimbau | ROUGE-2 | +0.0068 | [−0.0075, +0.0198] | sim |
+| PTT5-summ-chunk − BERTimbau | ROUGE-L | +0.0394 | [+0.0217, +0.0563] | não |
+| PTT5-summ-chunk − BERTimbau | Semântica | +0.0959 | [+0.0605, +0.1313] | não |
+| PTT5-summ − BERTimbau | ROUGE-1 | +0.0137 | [−0.0113, +0.0396] | sim |
+| PTT5-summ − BERTimbau | ROUGE-2 | −0.0028 | [−0.0145, +0.0080] | sim |
+| PTT5-summ − BERTimbau | ROUGE-L | +0.0142 | [+0.0011, +0.0275] | não |
+| PTT5-summ − BERTimbau | Semântica | +0.0373 | [+0.0062, +0.0707] | não |
+
+Artefatos em `docs/resultados_scielo60/` e figuras em `docs/img/*_scielo60.png`.
+
 ## 7. Discussão e limitações
+
+- **Atualização com 60 artigos.** Dobrar a amostra resolveu as dúvidas que o
+  corpus de 30 deixava em aberto. O chunking passa a superar o truncamento e o
+  extrativo em ROUGE-1, ROUGE-L e semântica com IC 95% que excluem zero, o que
+  favorece a hipótese (b) abaixo: o efeito existia, e n = 30 não tinha poder
+  para detectá-lo. O PTT5-summ truncado supera o BERTimbau em ROUGE-L e
+  semântica, mas não em ROUGE-1 e ROUGE-2. Nenhuma diferença em ROUGE-2 é
+  distinguível do ruído. O custo do chunking ficou em ≈4,5× o PTT5-summ.
+  Os itens seguintes registram a leitura feita com n = 30.
 
 - **Modelos em inglês não servem para PT-BR** — o achado mais robusto. GPT-2 e
   DistilGPT-2 ficam com ROUGE ≈ 0 e similaridade semântica ~0.39 nos dois
@@ -293,6 +338,32 @@ python -m experiments.gerar_figuras \
     --input experiments/results/comparacao_scielo5.json \
     --analise experiments/results/scielo5/analise_estatistica.json \
     --outdir experiments/results/scielo5
+```
+
+**Corpus ampliado (SciELO, 60 artigos) — resultado principal atualizado (§6.3):**
+
+```bash
+python -m data.coletar_scielo --n 60 --out data/processed/corpus_scielo60.json
+python -m data.verificar_vazamento --corpus data/processed/corpus_scielo60.json \
+    --out docs/vazamento_scielo60.json
+
+python -m experiments.compare_models \
+    --models gpt2 distilgpt2 bertimbau ptt5-summ ptt5-summ-chunk \
+    --semantic --seed 42 \
+    --corpus data/processed/corpus_scielo60.json \
+    --checkpoint-dir experiments/results/.ckpt60 \
+    --output experiments/results/comparacao_scielo60.json
+
+python -m experiments.analise_estatistica \
+    --input experiments/results/comparacao_scielo60.json \
+    --corpus data/processed/corpus_scielo60.json \
+    --comparar ptt5-summ-chunk ptt5-summ --semantic \
+    --out experiments/results/scielo60/analise_chunk.json
+
+python -m experiments.gerar_figuras \
+    --input experiments/results/comparacao_scielo60.json \
+    --analise experiments/results/scielo60/analise_estatistica.json \
+    --outdir experiments/results/scielo60
 ```
 
 **Corpus sintético — piloto (§6.2):**
