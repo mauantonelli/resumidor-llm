@@ -33,3 +33,6 @@ data/processed/*.json
 
 # Resultados de execucao (nao versionar — gerar localmente)
 experiments/results/
+
+.DS_Store
+demo/
