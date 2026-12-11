@@ -32,7 +32,10 @@ resumo de referência, sobre temas de computação/IA, com ~150–200 palavras c
   ~144 palavras.
 - **Controle de vazamento**: artigos retro-digitalizados replicam o resumo
   dentro do `<body>`. O coletor remove do corpo os parágrafos que replicam o
-  abstract, o título e cabeçalhos/autores. Verificado: **0 vazamentos em 30**.
+  abstract, o título e cabeçalhos/autores. Verificado com `data/verificar_vazamento.py`
+  (sobreposição de 8-gramas do resumo no corpo e frases copiadas): **0 vazamentos em 30**
+  (maior sobreposição 0.0591) e **0 em 60** (maior 0.1553). Relatórios em
+  `docs/vazamento_scielo30.json` e `docs/vazamento_scielo60.json`.
 
 > **Ruído residual conhecido:** o início do corpo pode conter o cabeçalho
 > bilíngue (título em inglês, autores, afiliação) de alguns artigos.
