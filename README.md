@@ -9,25 +9,36 @@ Sumarização automática de artigos científicos em português brasileiro usand
 
 ## Principais resultados
 
-Avaliação em **30 artigos científicos reais do SciELO Brasil**, usando o corpo do artigo como entrada e o resumo escrito pelos próprios autores como referência (seed 42, CPU).
+Avaliação em **60 artigos científicos reais do SciELO Brasil**, de 12 periódicos de saúde, educação e humanidades, usando o corpo do artigo como entrada e o resumo escrito pelos próprios autores como referência (seed 42, CPU).
 
 | Modelo | Abordagem | ROUGE-1 | ROUGE-2 | ROUGE-L | Sim. semântica |
 |---|---|---|---|---|---|
-| GPT-2 | gerativa, pré-treino em inglês | 0.0370 | 0.0000 | 0.0277 | 0.3896 |
-| DistilGPT-2 | gerativa, pré-treino em inglês | 0.0380 | 0.0002 | 0.0271 | 0.3936 |
-| BERTimbau | extrativa, português | 0.1978 | 0.0451 | 0.1173 | 0.7727 |
-| PTT5-summ | abstrativa, português | 0.1981 | 0.0373 | 0.1304 | 0.8030 |
-| PTT5-summ-chunk | abstrativa com chunking map-reduce | 0.2181 | 0.0396 | 0.1340 | 0.8305 |
+| GPT-2 | gerativa, pré-treino em inglês | 0.0352 | 0.0000 | 0.0263 | 0.4104 |
+| DistilGPT-2 | gerativa, pré-treino em inglês | 0.0379 | 0.0001 | 0.0280 | 0.4160 |
+| BERTimbau | extrativa, português | 0.1784 | 0.0401 | 0.1071 | 0.7397 |
+| PTT5-summ | abstrativa, português, entrada truncada | 0.1921 | 0.0373 | 0.1212 | 0.7770 |
+| **PTT5-summ-chunk** | **abstrativa com chunking map-reduce** | **0.2428** | **0.0468** | **0.1464** | **0.8356** |
 
-![ROUGE por modelo com IC 95%](docs/img/fig_rouge.png)
+![ROUGE por modelo com IC 95%, 60 artigos](docs/img/fig_rouge_scielo60.png)
+
+Diferenças pareadas com IC 95% por bootstrap (10.000 reamostragens):
+
+| Comparação | ROUGE-1 | ROUGE-L | Sim. semântica |
+|---|---|---|---|
+| PTT5-summ-chunk menos PTT5-summ | +0.0506 [+0.0250, +0.0770] | +0.0252 [+0.0102, +0.0400] | +0.0586 [+0.0299, +0.0885] |
+| PTT5-summ-chunk menos BERTimbau | +0.0644 [+0.0292, +0.0992] | +0.0394 [+0.0217, +0.0563] | +0.0959 [+0.0605, +0.1313] |
+| PTT5-summ menos BERTimbau | +0.0137 [−0.0113, +0.0396] | +0.0142 [+0.0011, +0.0275] | +0.0373 [+0.0062, +0.0707] |
 
 **O que os números mostram**
 
-- **O idioma do pré-treino domina o desempenho.** Modelos pré-treinados em inglês ficam com ROUGE-1 perto de 0.04, contra cerca de 0.20 dos modelos em português, com intervalos de confiança de 95% que não se sobrepõem.
-- **Entre os modelos em português há empate.** O IC 95% da diferença pareada entre BERTimbau, PTT5-summ e PTT5-summ-chunk inclui zero em todas as métricas com n = 30.
-- **Corpus sintético infla resultados.** O PTT5-summ cai de 0.391 para 0.198 em ROUGE-1 ao passar de textos sintéticos para artigos reais.
-- **Ler o artigo inteiro ajuda pouco.** O chunking melhorou as quatro métricas, mas sem significância com n = 30 e com custo cerca de 5,6 vezes maior.
+- **O idioma do pré-treino domina o desempenho.** Modelos pré-treinados em inglês ficam com ROUGE-1 perto de 0.04, contra 0.18 a 0.24 dos modelos em português, com intervalos de confiança que não se sobrepõem.
+- **Ler o artigo inteiro faz diferença.** Com 60 artigos, o PTT5-summ com chunking supera o PTT5-summ truncado e o BERTimbau em ROUGE-1, ROUGE-L e similaridade semântica, com IC 95% que excluem zero. Com 30 artigos essa diferença ainda não era distinguível do ruído.
+- **O custo do chunking é alto.** Cerca de 4,5 vezes o tempo do PTT5-summ truncado em CPU.
+- **Abstrativo truncado e extrativo seguem próximos.** O PTT5-summ supera o BERTimbau em ROUGE-L e semântica, mas não em ROUGE-1 nem ROUGE-2.
+- **Corpus sintético infla resultados.** O PTT5-summ cai de 0.391 para cerca de 0.19 em ROUGE-1 ao passar de textos sintéticos para artigos reais.
 - **RAG:** a recuperação com BERTimbau e FAISS traz os trechos certos, mas o gerador base em português ainda não se fundamenta no contexto recuperado.
+
+Artefatos completos em `docs/resultados_scielo60/`. Os resultados com 30 artigos continuam em `docs/metodologia_rascunho.md`.
 
 ## Como citar
 
@@ -44,9 +55,9 @@ Científica, IFSP Campus São Carlos. Zenodo, 2026. DOI: 10.5281/zenodo.25092860
 ## Estado atual (dez/2026)
 
 - Ambiente reproduzível com dependências travadas (Python 3.14), seed fixa e decodificação determinística na avaliação (greedy nos modelos causais, beam search nos seq2seq).
-- Suíte de testes: **40 passando**.
-- Avaliação comparativa executada em dois corpora: 10 textos sintéticos (piloto) e 30 artigos reais do SciELO (principal), com IC 95% por bootstrap.
-- Ampliação para 60 artigos de 12 periódicos: corpus coletado, comparação em andamento.
+- Suíte de testes: **44 passando**.
+- Avaliação comparativa executada em três corpora: 10 textos sintéticos (piloto), 30 artigos reais do SciELO e 60 artigos reais de 12 periódicos (principal), com IC 95% por bootstrap.
+- Verificação de vazamento do resumo no corpo: 0 casos em 30 e em 60 artigos.
 - Metodologia detalhada em `docs/metodologia_rascunho.md`.
 
 ---
