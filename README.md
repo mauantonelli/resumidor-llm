@@ -98,6 +98,13 @@ Monta um corpus de artigos científicos **reais** em PT-BR do SciELO Brasil:
 entrada = corpo do artigo (JATS `<body>`), referência = resumo do autor
 (JATS `<abstract>`). Distribui a coleta entre periódicos de áreas variadas e
 remove do corpo qualquer réplica do resumo (evita vazamento da referência).
+
+Para conferir que nenhum resumo vazou para a entrada:
+
+```bash
+python -m data.verificar_vazamento --corpus data/processed/corpus_scielo60.json \
+    --out docs/vazamento_scielo60.json
+```
 A saída fica em `data/processed/` (fora do versionamento).
 
 ### Comparação entre modelos
