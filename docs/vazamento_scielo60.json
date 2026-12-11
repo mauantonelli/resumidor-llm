@@ -1,0 +1,369 @@
+{
+  "total": 60,
+  "com_vazamento": 0,
+  "n_grama": 8,
+  "limiar": 0.5,
+  "maior_sobreposicao": 0.1553,
+  "artigos": [
+    {
+      "id": "S0034-89102000000100013",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-311X2001000300009",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-73301998000100007",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1414-32832007000200008",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0103-40142003000300007",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1413-81232001000200010",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-71672007000400011",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1517-97022000000200007",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-46982007000200008",
+      "sobreposicao_ngramas": 0.0935,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0104-026X2001000100005",
+      "sobreposicao_ngramas": 0.1553,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-33002005000300010",
+      "sobreposicao_ngramas": 0.0755,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0100-19651997000300008",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-89102000000500005",
+      "sobreposicao_ngramas": 0.0039,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-311X2001000300014",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-73301998000100002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1414-32832007000200004",
+      "sobreposicao_ngramas": 0.0102,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0103-40142003000300015",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1413-81232001000200016",
+      "sobreposicao_ngramas": 0.016,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-71672007000400015",
+      "sobreposicao_ngramas": 0.0374,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1517-97022000000200006",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-46982007000200004",
+      "sobreposicao_ngramas": 0.0365,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0104-026X2001000100014",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-33002005000200003",
+      "sobreposicao_ngramas": 0.0606,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0100-19651997000300006",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-89102000000100007",
+      "sobreposicao_ngramas": 0.0591,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-311X2001000300022",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-73301998000200007",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1414-32832007000200002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0103-40142003000200011",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1413-81232001000200005",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-71672007000400012",
+      "sobreposicao_ngramas": 0.0569,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1517-97022000000200002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-46982007000200010",
+      "sobreposicao_ngramas": 0.007,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0104-026X2001000100002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-33002005000200005",
+      "sobreposicao_ngramas": 0.1094,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0100-19651997000300010",
+      "sobreposicao_ngramas": 0.0152,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-89102000000500002",
+      "sobreposicao_ngramas": 0.0147,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-311X2001000300028",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-73301998000200008",
+      "sobreposicao_ngramas": 0.046,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1414-32832007000200007",
+      "sobreposicao_ngramas": 0.0259,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0103-40142003000300010",
+      "sobreposicao_ngramas": 0.0556,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1413-81232001000200012",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-71672007000400017",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1517-97022000000200010",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-46982007000200014",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0104-026X2001000100013",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-33002005000300002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0100-19651997000300004",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-89102000000300012",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-311X2001000300021",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-73301998000200004",
+      "sobreposicao_ngramas": 0.0049,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1414-32832007000200009",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0103-40142003000200018",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1413-81232001000200002",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0034-71672007000400005",
+      "sobreposicao_ngramas": 0.0273,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S1517-97022000000200003",
+      "sobreposicao_ngramas": 0.0086,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0102-46982007000200015",
+      "sobreposicao_ngramas": 0.0071,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0104-026X2001000100015",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0101-33002005000200007",
+      "sobreposicao_ngramas": 0.0133,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    },
+    {
+      "id": "S0100-19651997000300009",
+      "sobreposicao_ngramas": 0.0,
+      "sentencas_copiadas": 0,
+      "vazamento": false
+    }
+  ]
+}
