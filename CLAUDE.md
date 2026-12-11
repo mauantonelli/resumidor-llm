@@ -85,6 +85,11 @@ pytest tests/
   BERTimbau e PTT5-summ. PTT5-summ lidera em ROUGE; GPT-2/DistilGPT-2 (inglês)
   vão mal em PT. Números e figuras em `experiments/results/` (gitignored);
   metodologia em `docs/metodologia_rascunho.md`. Suíte: **44 passando**.
+- **Rodada com 60 artigos concluída (dez/2026)**: chunking supera truncamento e
+  extrativo em ROUGE-1, ROUGE-L e semântica com IC 95% excluindo zero. Artefatos
+  versionados em `docs/resultados_scielo60/` e figuras em `docs/img/`.
+- Vazamento verificado com `data/verificar_vazamento.py`: 0 em 30 e 0 em 60.
+- Relatório final publicado no Zenodo: DOI 10.5281/zenodo.25092860.
 
 ### Decisões metodológicas já tomadas pelo autor (07/2026)
 
