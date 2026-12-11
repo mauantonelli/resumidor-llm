@@ -84,7 +84,7 @@ pytest tests/
 - **Avaliação comparativa executada** (seed 42, CPU): GPT-2, DistilGPT-2,
   BERTimbau e PTT5-summ. PTT5-summ lidera em ROUGE; GPT-2/DistilGPT-2 (inglês)
   vão mal em PT. Números e figuras em `experiments/results/` (gitignored);
-  metodologia em `docs/metodologia_rascunho.md`. Suíte: **39 passando**.
+  metodologia em `docs/metodologia_rascunho.md`. Suíte: **44 passando**.
 
 ### Decisões metodológicas já tomadas pelo autor (07/2026)
 
