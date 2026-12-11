@@ -1,6 +1,8 @@
 # Resumidor Automático de Textos Científicos em Português
 
-**Maurício Antonelli de Oliveira**, com orientação do Prof. Rodrigo Elias Bianchi
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092860.svg)](https://doi.org/10.5281/zenodo.25092860)
+
+**Maurício Antonelli de Oliveira** ([ORCID 0009-0009-5883-5362](https://orcid.org/0009-0009-5883-5362)), com orientação do Prof. Rodrigo Elias Bianchi
 Iniciação Científica (PIVICT 2025), IFSP Campus São Carlos
 
 Sumarização automática de artigos científicos em português brasileiro usando apenas modelos de linguagem abertos e CPU, com avaliação comparativa entre modelos, análise de incerteza por bootstrap e um assistente de perguntas e respostas com RAG sobre documentos institucionais do IFSP.
@@ -29,10 +31,12 @@ Avaliação em **30 artigos científicos reais do SciELO Brasil**, usando o corp
 
 ## Como citar
 
+Relatório final publicado no Zenodo: https://doi.org/10.5281/zenodo.25092860
+
 ```
-OLIVEIRA, Maurício Antonelli de; BIANCHI, Rodrigo Elias. Resumidor automático de textos
-científicos em português com modelos de linguagem open-source. Iniciação Científica,
-IFSP Campus São Carlos, 2026. Disponível em: https://github.com/mauantonelli/resumidor-llm
+ANTONELLI DE OLIVEIRA, Maurício; BIANCHI, Rodrigo Elias. Resumidor Automático de Textos
+Científicos em Português com Modelos de Linguagem Open-Source. Relatório de Iniciação
+Científica, IFSP Campus São Carlos. Zenodo, 2026. DOI: 10.5281/zenodo.25092860.
 ```
 
 ---
