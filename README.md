@@ -1,51 +1,49 @@
 # Resumidor Automático de Textos Científicos em Português
 
-Iniciação Científica (PIVICT 2025) — IFSP, Campus São Carlos.
-**Aluno:** Maurício Antonelli de Oliveira · **Orientador:** Prof. Rodrigo Elias Bianchi.
+**Maurício Antonelli de Oliveira**, com orientação do Prof. Rodrigo Elias Bianchi
+Iniciação Científica (PIVICT 2025), IFSP Campus São Carlos
 
-Sistema de geração automática de resumos de textos científicos em PT-BR usando
-modelos de linguagem open-source, com avaliação comparativa entre eles e um
-assistente institucional baseado em RAG.
+Sumarização automática de artigos científicos em português brasileiro usando apenas modelos de linguagem abertos e CPU, com avaliação comparativa entre modelos, análise de incerteza por bootstrap e um assistente de perguntas e respostas com RAG sobre documentos institucionais do IFSP.
 
-O projeto tem três frentes:
+## Principais resultados
 
-1. **Sumarização** — GPT-2 e DistilGPT-2 (gerativos), BERTimbau (extrativo, por
-   similaridade de embeddings) e PTT5-summ (abstrativo ajustado para PT).
-2. **Avaliação comparativa** — ROUGE (ROUGE-1/2/L) e similaridade semântica,
-   comparando os modelos sobre um corpus com resumos de referência.
-3. **Assistente RAG** — perguntas e respostas sobre documentos institucionais do
-   IFSP (edital, guia do aluno, normas de TCC, política de laboratórios,
-   regulamento de IC), com LangChain + FAISS.
+Avaliação em **30 artigos científicos reais do SciELO Brasil**, usando o corpo do artigo como entrada e o resumo escrito pelos próprios autores como referência (seed 42, CPU).
+
+| Modelo | Abordagem | ROUGE-1 | ROUGE-2 | ROUGE-L | Sim. semântica |
+|---|---|---|---|---|---|
+| GPT-2 | gerativa, pré-treino em inglês | 0.0370 | 0.0000 | 0.0277 | 0.3896 |
+| DistilGPT-2 | gerativa, pré-treino em inglês | 0.0380 | 0.0002 | 0.0271 | 0.3936 |
+| BERTimbau | extrativa, português | 0.1978 | 0.0451 | 0.1173 | 0.7727 |
+| PTT5-summ | abstrativa, português | 0.1981 | 0.0373 | 0.1304 | 0.8030 |
+| PTT5-summ-chunk | abstrativa com chunking map-reduce | 0.2181 | 0.0396 | 0.1340 | 0.8305 |
+
+![ROUGE por modelo com IC 95%](docs/img/fig_rouge.png)
+
+**O que os números mostram**
+
+- **O idioma do pré-treino domina o desempenho.** Modelos pré-treinados em inglês ficam com ROUGE-1 perto de 0.04, contra cerca de 0.20 dos modelos em português, com intervalos de confiança de 95% que não se sobrepõem.
+- **Entre os modelos em português há empate.** O IC 95% da diferença pareada entre BERTimbau, PTT5-summ e PTT5-summ-chunk inclui zero em todas as métricas com n = 30.
+- **Corpus sintético infla resultados.** O PTT5-summ cai de 0.391 para 0.198 em ROUGE-1 ao passar de textos sintéticos para artigos reais.
+- **Ler o artigo inteiro ajuda pouco.** O chunking melhorou as quatro métricas, mas sem significância com n = 30 e com custo cerca de 5,6 vezes maior.
+- **RAG:** a recuperação com BERTimbau e FAISS traz os trechos certos, mas o gerador base em português ainda não se fundamenta no contexto recuperado.
+
+## Como citar
+
+```
+OLIVEIRA, Maurício Antonelli de; BIANCHI, Rodrigo Elias. Resumidor automático de textos
+científicos em português com modelos de linguagem open-source. Iniciação Científica,
+IFSP Campus São Carlos, 2026. Disponível em: https://github.com/mauantonelli/resumidor-llm
+```
 
 ---
 
-## Estado atual (jul/2026)
+## Estado atual (dez/2026)
 
-- ✅ Ambiente reproduzível com dependências travadas (Python 3.14).
-- ✅ Módulos de sumarização e avaliação importam e passam nos testes.
-- ✅ Assistente RAG corrigido para a API 1.x do LangChain.
-- ✅ Suíte de testes: **39 passando**.
-- ✅ **Avaliação comparativa executada** (GPT-2, DistilGPT-2, BERTimbau, PTT5-summ;
-  seed 42, CPU) em **dois corpora**: 10 textos sintéticos (piloto) e **30 artigos
-  científicos reais do SciELO** (principal). Resultados, tabelas e figuras em
-  `experiments/results/` (gerados localmente, fora do versionamento); metodologia
-  e números em `docs/metodologia_rascunho.md`.
-- 📊 **Principais achados** (corpus real, com IC 95% por bootstrap):
-  - GPT-2/DistilGPT-2 (pré-treino em inglês) são inúteis para PT-BR (ROUGE ≈ 0) —
-    achado robusto, os IC não chegam perto dos demais.
-  - **BERTimbau, PTT5-summ e PTT5-summ-chunk são indistinguíveis entre si**: o
-    IC 95% da diferença inclui zero em todas as métricas (n = 30).
-  - Os scores **caem muito** do corpus sintético para artigos reais (PTT5-summ:
-    ROUGE-1 0.391 → 0.198) — o corpus sintético inflava os resultados.
-  - **Chunking × truncamento**: ler o artigo inteiro (chunking) melhorou nas
-    quatro métricas de forma consistente (ROUGE-1 +0.020), mas a melhora **não é
-    confirmável** com n = 30 e custa ≈5,6× mais tempo.
-- ℹ️ O notebook `notebooks/analise_comparativa.ipynb` contém o código de análise,
-  mas ainda sem saídas salvas (o caminho reprodutível é via `experiments/`).
-
-> **Reprodutibilidade:** a geração dos sumarizadores gerativos usa amostragem
-> (`do_sample=True`), portanto **ainda não é determinística** — a política de
-> seeds/decodificação para a avaliação está em definição.
+- Ambiente reproduzível com dependências travadas (Python 3.14), seed fixa e decodificação determinística na avaliação (greedy nos modelos causais, beam search nos seq2seq).
+- Suíte de testes: **40 passando**.
+- Avaliação comparativa executada em dois corpora: 10 textos sintéticos (piloto) e 30 artigos reais do SciELO (principal), com IC 95% por bootstrap.
+- Ampliação para 60 artigos de 12 periódicos: corpus coletado, comparação em andamento.
+- Metodologia detalhada em `docs/metodologia_rascunho.md`.
 
 ---
 
